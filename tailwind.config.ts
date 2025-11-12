@@ -1,6 +1,5 @@
-import type { Config } from "tailwindcss";
-
-export default {
+/** @type {import('tailwindcss').Config} */
+module.exports = {
   darkMode: ["class"],
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -14,7 +13,7 @@ export default {
         "bebas-neue": ["var(--bebas-neue)"],
       },
       colors: {
-        background: "hsl(var(--background) / <alpha-value>)", // ⬅️ így fog működni az /95
+        background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground))",
         card: {
           DEFAULT: "hsl(var(--card))",
@@ -108,13 +107,7 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      // A backgroundImage kiterjesztést eltávolítottuk,
-      // így a bg-pattern nem kerül alkalmazásra.
-      // backgroundImage: {
-      //   pattern: "url('/images/pattern.webp')",
-      // },
     },
   },
-
   plugins: [require("tailwindcss-animate")],
-} satisfies Config;
+};
